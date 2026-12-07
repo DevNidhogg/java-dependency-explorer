@@ -2,6 +2,8 @@
 
 A Java source inspection tool for finding local class references and cyclic dependency candidates before restructuring a codebase. It uses the Java compiler's syntax-tree API rather than matching imports with a regular expression.
 
+![Source Atlas exploring the example package](docs/media/screenshot.png)
+
 ## The engineering problem
 
 Classes that reference one another in cycles can make it harder to isolate modules, define ownership and understand the consequences of a change. Source Atlas builds a directed graph from source-level references, presents the incoming and outgoing neighbors of a selected type, and groups mutually reachable types using strongly connected components.
@@ -10,7 +12,7 @@ The graph is an architectural investigation aid, not a definitive build dependen
 
 ## Running an inspection
 
-Use a full JDK 17 or later. Build using `build.bat` or `sh build.sh`, then run `run.bat` or `sh run.sh`. Select the root of a Java source tree. The list can be filtered by qualified class name. Select a type to examine its neighborhood and cyclic groups, or export candidate edges as CSV. The sample project is available from the toolbar.
+Use a full JDK 17 or later. Run `run.bat` or `sh run.sh`. Select the root of a Java source tree. The list can be filtered by qualified class name. Select a type to examine its neighborhood and cyclic groups, or export candidate edges as CSV. The sample project is available from the toolbar. Recompile using `build.bat` or `sh build.sh`.
 
 ## Source ingestion
 
@@ -43,7 +45,7 @@ The parser does not resolve the complete classpath, overloads, reflection, gener
 
 ## Code organization
 
-`Engine.java` contains ingestion, candidate matching and strongly connected component analysis. `Main.java` contains the desktop interface, filtered type list, graph rendering and CSV export. `examples/shop` contains the reproducible reference cycle. Building generates `dist/app.jar`.
+`Engine.java` contains ingestion, candidate matching and strongly connected component analysis. `Main.java` contains the desktop interface, filtered type list, graph rendering and CSV export. `examples/shop` contains the reproducible reference cycle. `dist/app.jar` is the executable.
 
 ## Verification
 
